@@ -1,0 +1,18 @@
+﻿[
+  {
+    "query": "How do I roll back a deployment?",
+    "expected_ids": ["doc-12"],
+    "retrieved_ids": ["doc-12", "doc-4"],
+    "answer": "Run kubectl rollout undo deployment api to roll back.",
+    "context": "To roll back a deployment safely, run kubectl rollout undo deployment api.",
+    "latency_ms": 140.0
+  },
+  {
+    "query": "Where is PSI configured?",
+    "expected_ids": ["doc-8"],
+    "retrieved_ids": ["doc-8", "doc-2"],
+    "answer": "PSI thresholds are evaluated in the drift monitor service.",
+    "context": "The drift monitor service evaluates PSI thresholds across sliding windows.",
+    "latency_ms": 195.0
+  }
+]
