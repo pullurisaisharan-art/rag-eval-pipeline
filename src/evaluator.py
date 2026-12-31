@@ -11,7 +11,13 @@ class EvalCase:
     latency_ms: float
 
 def _tokens(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) > 2}
+    tokens = set()
+    for t in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(t) <= 2:
+            continue
+        t = re.sub(r"(ing|ed|s)$", "", t) if len(t) > 4 else t
+        tokens.add(t)
+    return tokens
 
 def recall_at_k(expected_ids: list[str], retrieved_ids: list[str], k: int = 3) -> float:
     if not expected_ids:
